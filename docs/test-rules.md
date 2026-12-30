@@ -1,4 +1,4 @@
-# What each test checks (49 tests)
+# What each test checks (51 tests)
 
 ## cin.test.ts
 
@@ -28,6 +28,8 @@
 ## csv.test.ts
 
 - CSV export: has a header and one row for each result given
+- CSV export: the listing column is headed \"Listing status\", as on screen
+- CSV export: an unknown state reads \"Not recognised (XX)\", as on screen
 - CSV export: pasted text that looks like a formula is neutralised
 - CSV export: a duplicate row carries the first line number
 

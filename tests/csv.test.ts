@@ -12,6 +12,15 @@ describe('CSV export', () => {
     expect(out[1]).toContain('"Valid format","Company","Unlisted","Karnataka","2020"');
     expect(out[2]).toContain('"Not encoded in LLPIN"');
   });
+  it('the listing column is headed "Listing status", as on screen', () => {
+    const header = lines(cin())[0];
+    expect(header).toContain('"Company or LLP","Listing status","State"');
+    expect(header).not.toContain('"Listed"');
+  });
+  it('an unknown state reads "Not recognised (XX)", as on screen', () => {
+    const row = lines(cin({ st: 'XX' }))[1];
+    expect(row).toContain('"Unlisted","Not recognised (XX)","2020"');
+  });
   it('pasted text that looks like a formula is neutralised', () => {
     expect(lines('=HYPERLINK("x")')[1]).toContain(`"'=HYPERLINK(""x"")"`);
   });

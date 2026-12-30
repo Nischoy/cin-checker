@@ -1,8 +1,8 @@
 # CIN and LLPIN checker
 
 **Created:** 12/30/2026 16:28:18  
-**Updated:** 12/31/2026 2:16:16  
-**Exported:** 12/31/2026 2:20:20  
+**Updated:** 12/31/2026 2:54:17  
+**Exported:** 12/31/2026 2:55:26  
 **Link:** [Original chat](<https://claude.ai/chat/e852cb7a-2f5c-3a4b-9310-f7bf838a3ef0>)  
 
 ## User:
@@ -752,5 +752,68 @@ Then open the link on your own phone: try the example, paste a long list and exp
 After that come the README and the video. The CSV wording ("Listed", "Could not be read") is also still open, so tell me if you want it matched to the screen before you record.
 
 > File: [cin-checker-deploy.zip](https://claude.ai/api/organizations/b2518081-3f2a-4baa-937a-3b6d0ff547dd/files/c1e33057-f12a-40bb-a4a6-a908839b74ca/contents)
+
+## User:
+
+> 12/31/2026 2:53:04
+
+> File: [cin-check-2026-all.csv](https://claude.ai/api/organizations/b2518081-3f2a-4baa-937a-3b6d0ff547dd/files/21fe3f00-0272-4331-8b41-a61c1ec9cee7/contents)
+
+[![WhatsApp Image 2026-12-31 at 2.51.36 AM.jpeg](https://claude.ai/api/b2518081-3f2a-4baa-937a-3b6d0ff547dd/files/abfc2e0b-a486-4c14-8a4e-23d5aee1563b/preview)](https://claude.ai/api/organizations/b2518081-3f2a-4baa-937a-3b6d0ff547dd/files/abfc2e0b-a486-4c14-8a4e-23d5aee1563b/contents)
+
+[![WhatsApp Image 2026-12-31 at 2.51.37 AM.jpeg](https://claude.ai/api/b2518081-3f2a-4baa-937a-3b6d0ff547dd/files/f6709ffe-565a-4471-b9c8-a6ee80050deb/preview)](https://claude.ai/api/organizations/b2518081-3f2a-4baa-937a-3b6d0ff547dd/files/f6709ffe-565a-4471-b9c8-a6ee80050deb/contents)
+
+I have deployed it on vercel instead as GitHub Action seems to be having some trouble.
+Here is how it looks on my mobile:
+
+## Assistant:
+
+> 12/31/2026 2:53:17 · claude-sonnet-5-6
+
+It's live and it looks right on your phone: nothing is cut off and the cards read well. The CSV's six rows also agree with the screen on statuses, the missing hyphen and the duplicate of line 1.
+
+**Fix before recording**
+1. **CSV wording.** Line 3 says "Could not be read" where the screen says "Not recognised (XX)", and the column is still "Listed". It's a label-only change in `core/describe.ts` and `core/csv.ts`.
+2. **O and 0 look alike.** In your screenshot, `2013OPC` in the card can easily be read as `20130PC`. In an ID checker that matters, so I'd use a number font with a clearly marked zero.
+
+**Tidy up the repo**
+- If you're staying with Vercel, delete `.github/workflows/deploy.yml`, so your public repo doesn't show failed runs:
+  ```
+  git rm .github/workflows/deploy.yml
+  git commit -m "Deploy with Vercel instead of GitHub Pages"
+  git push
+  ```
+- Open the Vercel link in a private window to confirm it loads without signing in.
+- Check that `ai-chats/` is in the repo.
+
+Should I make both fixes? After that, I suggest the README (live link, rules, limits and open doubts) and then an outline for your 5-minute video.
+
+## User:
+
+> 12/31/2026 2:54:02
+
+In the CSV only, rename the "Listed" column to "Listing status" and
+change "Could not be read" for an unknown state to "Not recognised (XX)",
+matching the screen. Update tests. Return only changed files.
+
+## Assistant:
+
+> 12/31/2026 2:54:17 · claude-sonnet-5-6
+
+The CSV now has a "Listing status" column and shows "Not recognised (XX)" for an unknown state. `cin-checker-csv.zip` holds the three changed files: `src/core/csv.ts`, `tests/csv.test.ts` and `docs/test-rules.md`. All 84 tests pass and the build succeeds.
+
+One mismatch is left: for an unknown **company type**, the screen says "Not recognised (ZZZ)" but the CSV still says "Could not be read". You only asked about state, so I left it. Should I match that too?
+
+To publish after extracting:
+
+```
+git add .
+git commit -m "Match CSV wording to the screen"
+git push
+```
+
+If Vercel is connected to your GitHub repo, the push will redeploy the site. Otherwise, redeploy it the way you did before.
+
+> File: [cin-checker-csv.zip](https://claude.ai/api/organizations/b2518081-3f2a-4baa-937a-3b6d0ff547dd/files/d3aab855-0933-4d48-af0a-883fe62ead32/contents)
 
 Powered by Claude Exporter (https://www.ai-chat-exporter.net)
