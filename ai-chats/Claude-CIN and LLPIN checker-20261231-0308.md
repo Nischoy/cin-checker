@@ -1,8 +1,8 @@
 # CIN and LLPIN checker
 
 **Created:** 12/30/2026 16:28:18  
-**Updated:** 12/31/2026 3:01:06  
-**Exported:** 12/31/2026 3:02:32  
+**Updated:** 12/31/2026 3:08:03  
+**Exported:** 12/31/2026 3:08:22  
 **Link:** [Original chat](<https://claude.ai/chat/e852cb7a-2f5c-3a4b-9310-f7bf838a3ef0>)  
 
 ## User:
@@ -844,5 +844,44 @@ Check these before you commit it:
 Also apply the earlier `cin-checker-csv.zip` and redeploy, so the live site's CSV matches what you'll show in the video.
 
 > File: [README.md](https://claude.ai/api/organizations/b2518081-3f2a-4baa-937a-3b6d0ff547dd/files/b51aadcb-de9a-4513-8357-232205285ce6/contents)
+
+## User:
+
+> 12/31/2026 3:07:51
+
+Check the submission list and see what's left now
+
+## Assistant:
+
+> 12/31/2026 3:08:03 · claude-sonnet-5-6
+
+The live link is working: I loaded it without signing in. The other three deliverables still need something from you.
+
+| Deliverable | Status | What's left |
+|---|---|---|
+| Live link | **Done** | Redeploy after the CSV update |
+| Public GitHub repo | **I haven't seen it** | Push the latest changes, then send me the link |
+| AI chats in `ai-chats/` | **Not confirmed** | Export as Markdown, unedited |
+| Video (about 5 minutes, 10 at most) | **Not started** | Outline below, then record |
+
+**In this order**
+1. Extract `cin-checker-csv.zip`, add the new `README.md`, and delete `.github/workflows/deploy.yml` if it's still there.
+2. Run `npm test`. It should show 84 passing.
+3. Commit and push, then check that the live CSV says "Listing status".
+4. Record the video.
+5. Export your chats **last**, so they're complete, including any from other AI tools you used for this project. Then commit and push again.
+6. Open the repo and live link in a private window.
+
+**Video outline**
+
+| Time | Show |
+|---|---|
+| 0:00–0:30 | What the tool does, and who it's for |
+| 0:30–2:00 | Demo: example, a highlighted error, filters, CSV, phone view |
+| 2:00–3:30 | How you steered the AI: correcting `99999` and `PLN`, writing your own six test cases, fixing the UI after looking at it |
+| 3:30–4:30 | Architecture: `core/` separate from `ui/`, data with sources, tests |
+| 4:30–5:00 | Limits: format check only, weak sources, what you'd do next |
+
+Give the steering section real time, since it's the largest score (35 points). Say it in your own words, with one or two real moments from the chats on screen.
 
 Powered by Claude Exporter (https://www.ai-chat-exporter.net)
