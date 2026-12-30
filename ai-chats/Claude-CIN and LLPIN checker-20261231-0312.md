@@ -1,8 +1,8 @@
 # CIN and LLPIN checker
 
 **Created:** 12/30/2026 16:28:18  
-**Updated:** 12/31/2026 3:08:03  
-**Exported:** 12/31/2026 3:08:22  
+**Updated:** 12/31/2026 3:11:07  
+**Exported:** 12/31/2026 3:12:06  
 **Link:** [Original chat](<https://claude.ai/chat/e852cb7a-2f5c-3a4b-9310-f7bf838a3ef0>)  
 
 ## User:
@@ -883,5 +883,38 @@ The live link is working: I loaded it without signing in. The other three delive
 | 4:30–5:00 | Limits: format check only, weak sources, what you'd do next |
 
 Give the steering section real time, since it's the largest score (35 points). Say it in your own words, with one or two real moments from the chats on screen.
+
+## User:
+
+> 12/31/2026 3:10:20
+
+https://github.com/Nischoy/cin-checker/tree/main
+
+## Assistant:
+
+> 12/31/2026 3:11:07 · claude-sonnet-5-6
+
+> Deciding whether to fetch the repository anyway.
+
+GitHub doesn't allow that page to be fetched this way, so I'll open the repository with the repo tool.
+
+> Checking the repo's final state before wrapping up.
+
+Checking your repo's tests, build and chat export. Nearly done.
+
+Your repo is in good shape: it's public, and from a fresh clone all 84 tests pass and the build succeeds. It also has the company type CSV fix and a "Design decisions" section in the README, so that known gap is closed.
+
+**Left to do**
+1. **Delete the GitHub Pages workflow.** `.github/workflows/deploy.yml` is still there and runs on every push, although you deploy on Vercel.
+   ```
+   git rm .github/workflows/deploy.yml
+   git commit -m "Remove unused Pages workflow"
+   git push
+   ```
+2. **Check the live CSV.** Export the example and confirm the column says "Listing status". Then paste `U72200KA2020ZZZ098765` and check that the CSV says "Not recognised (ZZZ)". I couldn't test the export on the live site from here.
+3. **Record the video**, using the outline above.
+4. **Export this chat again at the very end.** The file in `ai-chats/` has your messages up to 03:07, so it's missing this repo check.
+
+**One thing to check in `ai-chats/`:** it holds a single chat. The company type fix and the "Design decisions" section weren't done here. If another AI tool or chat helped with those, or with anything else in the project, export that too. If you wrote them yourself, you're fine.
 
 Powered by Claude Exporter (https://www.ai-chat-exporter.net)
