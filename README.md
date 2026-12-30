@@ -1,8 +1,10 @@
 # CIN and LLPIN checker
 
-Core logic only so far; no UI. Runs in the browser, no backend.
+Paste a list of CINs and LLPINs and see what each one means. Runs in the browser, no backend.
 
     npm install
+    npm run dev         # local site
+    npm run build       # type check, then build into dist/
     npm test            # unit tests
     npm run typecheck
     npm run test:rules  # regenerates docs/test-rules.md

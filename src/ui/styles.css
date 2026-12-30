@@ -1,0 +1,82 @@
+:root {
+  --bg: #f1f3f5;
+  --card: #fff;
+  --text: #1c2430;
+  --muted: #4b5563;
+  --line: #d5dae1;
+  --accent: #1b3a6b;
+  --error: #9b1c1c;
+  --error-bg: #fde8e8;
+  --warn: #744500;
+  --warn-bg: #fdf0d2;
+  --ok: #14602a;
+  --ok-bg: #e3f4e8;
+  /* One spacing scale: 4, 8, 12, 16, 24 */
+  --s1: .25rem;
+  --s2: .5rem;
+  --s3: .75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 56rem; margin: 0 auto; padding: var(--s5) var(--s4); }
+h1 { margin: 0 0 var(--s4); color: var(--accent); font-size: 1.5rem; line-height: 1.25; }
+p { margin: 0; }
+
+.panel, .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: var(--s4); }
+label { display: block; margin-bottom: var(--s2); font-weight: 600; }
+textarea { width: 100%; padding: var(--s3); border: 1px solid #7b8494; border-radius: 6px; color: inherit; font: 16px/1.5 ui-monospace, monospace; resize: vertical; }
+
+button { min-height: 44px; padding: var(--s2) var(--s4); background: var(--card); color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; }
+button:hover { background: #e9eef7; }
+button.primary { background: var(--accent); color: #fff; min-width: 7rem; }
+button.primary:hover { background: #122a50; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
+.buttons { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.panel .buttons { margin: var(--s3) 0; }
+
+.hint { color: var(--muted); font-size: .875rem; }
+#message:not(:empty) { margin-top: var(--s3); font-weight: 600; }
+#results { margin-top: var(--s5); }
+#results > * { margin-bottom: var(--s3); }
+.banner { padding: var(--s3); background: var(--warn-bg); color: var(--warn); border-radius: 6px; }
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); }
+#summary button { border-color: var(--line); color: var(--text); font-weight: 400; }
+#summary button[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); font-weight: 700; }
+
+ol, ul { list-style: none; margin: 0; padding: 0; }
+#rows { display: grid; gap: var(--s3); }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); }
+.meta { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); color: var(--muted); font-size: .875rem; }
+.kind, .duplicate { font-weight: 600; color: var(--text); }
+.badge { display: inline-flex; gap: var(--s2); padding: var(--s1) var(--s3); border-radius: 999px; font-size: .875rem; font-weight: 700; }
+.badge.invalid { background: var(--error-bg); color: var(--error); }
+.badge.warning { background: var(--warn-bg); color: var(--warn); }
+.badge.valid { background: var(--ok-bg); color: var(--ok); }
+
+.number { display: block; margin: var(--s2) 0; font: 600 1.0625rem/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Underline styles differ too, so error and warning do not rely on colour. */
+mark { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+mark.error { background: var(--error-bg); text-decoration-color: var(--error); text-decoration-style: wavy; }
+mark.warning { background: var(--warn-bg); text-decoration-color: var(--warn); }
+
+dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); margin: 0; }
+dt { color: var(--muted); font-size: .8125rem; }
+dd { margin: 0; font-size: .9375rem; overflow-wrap: anywhere; }
+/* Company type is the longest value, so it gets a full row on a phone. */
+dl > :first-child:nth-last-child(4) { grid-column: 1 / -1; }
+@media (min-width: 700px) {
+  dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  dl:has(> :nth-child(4)) { grid-template-columns: 2.5fr 1.5fr 1fr 1fr; }
+  dl > :first-child:nth-last-child(4) { grid-column: auto; }
+}
+
+.issues { display: grid; gap: var(--s3); margin-bottom: var(--s3); padding-bottom: var(--s3); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.issues:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.issues li { padding-left: var(--s3); border-left: 3px solid var(--warn); font-size: .9375rem; }
+.issues li.error { border-left-color: var(--error); }
+.fix { color: var(--muted); }
+#more { width: 100%; }

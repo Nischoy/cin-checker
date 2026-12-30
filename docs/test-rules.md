@@ -1,4 +1,4 @@
-# What each test checks (40 tests)
+# What each test checks (49 tests)
 
 ## cin.test.ts
 
@@ -24,6 +24,12 @@
 - CIN company type: type LLP points the user to the LLPIN
 - CIN cross-field: OPC before 2014 is a warning
 - CIN cross-field: listed (L) with FTC is a warning
+
+## csv.test.ts
+
+- CSV export: has a header and one row for each result given
+- CSV export: pasted text that looks like a formula is neutralised
+- CSV export: a duplicate row carries the first line number
 
 ## data.test.ts
 
@@ -51,3 +57,12 @@
 - LLPIN: sequence 0000 is invalid
 - LLPIN: wrong separator in \"%s\" is invalid
 - LLPIN: wrong shape \"%s\" is invalid
+
+## mine.test.ts
+
+- my cases: 1. listed public company from 1863 is valid
+- my cases: 2. unlisted Nidhi company in Kerala is valid
+- my cases: 3. lower case with surrounding spaces gives the same result as case 1
+- my cases: 4. OPC in 2013 is a warning
+- my cases: 5. OPC in 2014 is valid with no warning
+- my cases: 6. year 1849 is invalid, with the error on the year

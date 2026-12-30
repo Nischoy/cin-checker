@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIN and LLPIN checker</title>
+</head>
+<body>
+  <main>
+    <h1>CIN and LLPIN checker</h1>
+    <div class="panel">
+      <label for="input">Paste CINs and LLPINs, one per line</label>
+      <textarea id="input" rows="7" spellcheck="false" autocapitalize="characters" autocomplete="off"
+        placeholder="U72200KA2020PTC098765&#10;AAB-1234"></textarea>
+      <div class="buttons">
+        <button type="button" id="check" class="primary">Check</button>
+        <button type="button" id="example">Try an example</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+      <p class="hint">Your data stays in this browser. Nothing you paste is sent or saved.</p>
+    </div>
+    <p id="message" role="status"></p>
+
+    <section id="results" hidden aria-label="Results">
+      <p class="hint">Format check only, not proof the company exists</p>
+      <p id="stale" class="banner" hidden role="status">You have edited the list. Press Check to update these results.</p>
+      <p id="notice" class="banner" role="alert" hidden></p>
+      <div class="toolbar">
+        <div id="summary" class="buttons" role="group" aria-label="Filter by status"></div>
+        <button type="button" id="export">Export as CSV</button>
+      </div>
+      <p id="skipped-blank" class="hint" hidden></p>
+      <p id="empty-filter" hidden>No results with this status.</p>
+      <ol id="rows"></ol>
+      <button type="button" id="more" hidden></button>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
