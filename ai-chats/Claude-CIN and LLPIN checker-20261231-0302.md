@@ -1,8 +1,8 @@
 # CIN and LLPIN checker
 
 **Created:** 12/30/2026 16:28:18  
-**Updated:** 12/31/2026 2:54:17  
-**Exported:** 12/31/2026 2:55:26  
+**Updated:** 12/31/2026 3:01:06  
+**Exported:** 12/31/2026 3:02:32  
 **Link:** [Original chat](<https://claude.ai/chat/e852cb7a-2f5c-3a4b-9310-f7bf838a3ef0>)  
 
 ## User:
@@ -815,5 +815,34 @@ git push
 If Vercel is connected to your GitHub repo, the push will redeploy the site. Otherwise, redeploy it the way you did before.
 
 > File: [cin-checker-csv.zip](https://claude.ai/api/organizations/b2518081-3f2a-4baa-937a-3b6d0ff547dd/files/d3aab855-0933-4d48-af0a-883fe62ead32/contents)
+
+## User:
+
+> 12/31/2026 2:59:01
+
+Draft a README: live link https://cin-checker-rosy.vercel.app, how to
+run and test it, code structure, validation rules with sources (mark
+unverified ones), and limits. Don't claim anything the code doesn't do.
+Return only README.md.
+
+## Assistant:
+
+> 12/31/2026 2:59:38 · claude-sonnet-5-6
+
+I'll check the README against the code as it stands, not from memory.
+
+I've drafted `README.md` with your live link, run and test steps, code structure, validation rules with sources, and limits. I checked its state and company type code tables against the data files.
+
+Check these before you commit it:
+
+- **Unverified items:** state codes `UA`, `BH` and `CG`, the 1850 and OPC-2014 cut-offs, the `000000`, `00000` and listed-FTC rules, and the LLPIN format.
+- **Weak sources:** the rest come from company-data sites and guides, not MCA notifications, and the README says so.
+- **`ai-chats/`:** it's listed in the code structure, so make sure the folder is in your repo.
+- **"My own acceptance cases":** that line about `mine.test.ts` is written in your voice, so change it if you'd word it differently.
+- **CSV mismatch:** it's listed as a known gap. If you want it fixed, remove that line afterwards.
+
+Also apply the earlier `cin-checker-csv.zip` and redeploy, so the live site's CSV matches what you'll show in the video.
+
+> File: [README.md](https://claude.ai/api/organizations/b2518081-3f2a-4baa-937a-3b6d0ff547dd/files/b51aadcb-de9a-4513-8357-232205285ce6/contents)
 
 Powered by Claude Exporter (https://www.ai-chat-exporter.net)
